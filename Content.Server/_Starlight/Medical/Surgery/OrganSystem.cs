@@ -114,12 +114,12 @@ public sealed partial class OrganSystem : EntitySystem
 
     private void OnVisualizationExtracted(Entity<OrganVisualizationComponent> ent, ref SurgeryOrganExtracted args)
     {
-        _sunriseBody.SetLayersVisibility(args.Body, [ent.Comp.Layer], false);
+        // Sunrise edit: _sunriseBody.SetLayersVisibility(args.Body, [ent.Comp.Layer], false); убран. Видимость вынесена в Content.Server/_Sunrise/Medical/Surgery/OrganSystem.Sunrise.cs (OrganGotInserted/Removed).
         _sunriseBody.SetBaseLayerData(args.Body, ent.Comp.Layer, null); // Sunrise edit фикс проблемы с отображением спрайта прошлого органа
     }
     private void OnVisualizationImplanted(Entity<OrganVisualizationComponent> ent, ref SurgeryOrganImplantationCompleted args)
     {
-        _sunriseBody.SetLayersVisibility(args.Body, [ent.Comp.Layer], true);
+        // Sunrise edit: _sunriseBody.SetLayersVisibility(args.Body, [ent.Comp.Layer], true); убран. Видимость вынесена в Content.Server/_Sunrise/Medical/Surgery/OrganSystem.Sunrise.cs (OrganGotInserted/Removed).
         _sunriseBody.SetBaseLayerData(args.Body, ent.Comp.Layer, ent.Comp.Data);
     }
 }

@@ -134,7 +134,7 @@ public sealed partial class LimbSystem : SharedLimbSystem
             _sunriseBody.SetBaseLayerData(body.Owner, layer, baseLayer.Data);
         }
 
-        _sunriseBody.SetLayersVisibility(body.Owner, [layer], true);
+        // Sunrise edit: _sunriseBody.SetLayersVisibility(body.Owner, [layer], true); убран. Видимость вынесена в Content.Server/_Sunrise/Medical/Surgery/OrganSystem.Sunrise.cs (OrganGotInserted/Removed).
     }
 
     private void RemoveLimbVisual(Entity<HumanoidProfileComponent?> body, Entity<OrganComponent> limb)
@@ -142,7 +142,7 @@ public sealed partial class LimbSystem : SharedLimbSystem
         if (GetLayer(limb.Comp) is not { } layer)
             return;
 
-        _sunriseBody.SetLayersVisibility(body.Owner, [layer], false);
+        // Sunrise edit: _sunriseBody.SetLayersVisibility(body.Owner, [layer], false); убран. Видимость вынесена в Content.Server/_Sunrise/Medical/Surgery/OrganSystem.Sunrise.cs (OrganGotInserted/Removed).
         _sunriseBody.SetBaseLayerData(body.Owner, layer, null); // Sunrise edit фикс проблемы с отображением спрайта прошлого органа
     }
 
