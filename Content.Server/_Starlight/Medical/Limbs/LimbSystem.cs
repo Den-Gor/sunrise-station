@@ -72,6 +72,9 @@ public sealed partial class LimbSystem : SharedLimbSystem
         if (GetLayer(limb.Comp3) is not { } layer)
             return;
 
+        if (limb.Comp3.Body != body.Owner) // Sunrise edit не позволяет вернуть спрайт телу органа если он не в теле
+            return;
+
         _sunriseBody.SetBaseLayerData(body.Owner, layer, toggled ? limb.Comp2.Data : limb.Comp1.Data);
     }
 
@@ -140,6 +143,7 @@ public sealed partial class LimbSystem : SharedLimbSystem
             return;
 
         _sunriseBody.SetLayersVisibility(body.Owner, [layer], false);
+        _sunriseBody.SetBaseLayerData(body.Owner, layer, null); // Sunrise edit фикс проблемы с отображением спрайта прошлого органа
     }
 
     private bool TryFindBodyOrganByCategory(Entity<BodyComponent> body, string category, out EntityUid organ)
